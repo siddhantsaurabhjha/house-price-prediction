@@ -5,9 +5,24 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 import joblib
 import pandas as pd
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(
     title="House Price Prediction API",)
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+    "http://localhost:5500",
+    "http://127.0.0.1:5500"
+    
+],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 try:
     price_model = joblib.load("models/price_model.pkl")
     trend_6m_model = joblib.load("models/trend_6m_model.pkl")

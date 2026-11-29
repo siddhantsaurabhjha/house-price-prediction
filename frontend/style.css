@@ -1,0 +1,656 @@
+
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f6f8;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* Navigation */
+header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ddd;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #444;
+    font-size: 15px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #2563eb;
+}
+
+/* Main Content */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 25px;
+}
+
+/* Hero Section */
+.hero {
+    background-color: #ffffff;
+    padding: 55px 30px;
+    text-align: center;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white;
+    padding: 11px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.btn:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: #2563eb;
+    border: 1px solid #2563eb;
+}
+
+.btn-secondary:hover {
+    background-color: #eff6ff;
+}
+
+/* Features Section */
+.features {
+    margin-top: 45px;
+}
+
+.features h2 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-box {
+    background-color: #ffffff;
+    padding: 25px;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+}
+
+.feature-box h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.feature-box p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.feature-box a {
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.feature-box a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 13px;
+    border-top: 1px solid #ddd;
+    background-color: #ffffff;
+    margin-top: 30px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .feature-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* Prediction Page */
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.page-heading p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Prediction Form */
+
+#predictionForm {
+    background: #ffffff;
+    padding: 30px;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+}
+
+#predictionForm h3 {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #222;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2563eb;
+}
+
+#predictionForm button {
+    border: none;
+    cursor: pointer;
+}
+
+/* Prediction Result */
+
+#predictionResult {
+    margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+    #predictionForm {
+        padding: 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+}
+
+
+
+
+/* Bulk Prediction Page */
+
+.bulk-container,
+.csv-info {
+    background: #ffffff;
+    padding: 30px;
+    margin-top: 25px;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+}
+
+.bulk-container h3,
+.csv-info h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.bulk-description,
+.csv-info p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+/* CSV Upload Area */
+
+.upload-area {
+    border: 2px dashed #cbd5e1;
+    border-radius: 6px;
+    background: #f9fafb;
+    padding: 35px 20px;
+    text-align: center;
+    transition: border-color 0.2s;
+}
+
+.upload-area:hover {
+    border-color: #2563eb;
+}
+
+.upload-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.upload-icon {
+    font-size: 32px;
+    color: #2563eb;
+}
+
+.upload-label strong {
+    font-size: 17px;
+}
+
+.upload-label span:not(.upload-icon) {
+    font-size: 14px;
+    color: #555;
+}
+
+.upload-label small {
+    color: #888;
+    font-size: 12px;
+}
+
+#csvFile {
+    display: none;
+}
+
+.selected-file {
+    margin: 18px 0;
+    padding: 12px;
+    background: #f3f4f6;
+    border-radius: 5px;
+    font-size: 14px;
+    color: #444;
+    overflow-wrap: anywhere;
+}
+
+#bulkSubmitButton {
+    border: none;
+    cursor: pointer;
+}
+
+#bulkSubmitButton:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* Bulk Result */
+
+.bulk-result {
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.bulk-success {
+    padding: 16px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 5px;
+    color: #166534;
+}
+
+.bulk-error {
+    padding: 16px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 5px;
+    color: #b91c1c;
+}
+
+.bulk-loading {
+    padding: 15px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 5px;
+    color: #1d4ed8;
+}
+
+.download-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.download-btn:hover {
+    background: #1d4ed8;
+}
+
+/* CSV Information */
+
+.column-list {
+    padding: 15px;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    font-size: 13px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.csv-info .csv-note {
+    margin-top: 15px;
+    margin-bottom: 0;
+    color: #b45309;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .bulk-container,
+    .csv-info {
+        padding: 18px;
+    }
+
+    .upload-area {
+        padding: 25px 12px;
+    }
+}
+   
+
+
+
+/* Analytics Page */
+
+.analytics-upload,
+.analytics-section {
+    background: #ffffff;
+    padding: 25px;
+    margin-top: 25px;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+}
+
+.analytics-upload h3,
+.analytics-section h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.analytics-upload > p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* File Upload */
+
+.analytics-file-area {
+    border: 2px dashed #cbd5e1;
+    background: #f9fafb;
+    padding: 30px 15px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.analytics-file-area label {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.analytics-file-area strong {
+    font-size: 16px;
+}
+
+.analytics-file-area span,
+.analytics-file-area small {
+    color: #666;
+    font-size: 13px;
+}
+
+#analyticsFile {
+    display: none;
+}
+
+#analyticsFileName {
+    padding: 12px;
+    margin: 15px 0;
+    background: #f3f4f6;
+    border-radius: 5px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+#analyticsButton {
+    border: none;
+    cursor: pointer;
+}
+
+#analyticsButton:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* Messages */
+
+#analyticsMessage {
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.analytics-error {
+    background: #fef2f2;
+    color: #b91c1c;
+    padding: 14px;
+    border: 1px solid #fecaca;
+    border-radius: 5px;
+}
+
+.analytics-loading {
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 14px;
+    border: 1px solid #bfdbfe;
+    border-radius: 5px;
+}
+
+/* Result Cards */
+
+.analytics-result-heading {
+    margin-top: 35px;
+    margin-bottom: 18px;
+    font-size: 24px;
+}
+
+.analytics-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.analytics-card,
+.growth-item,
+.trend-item,
+.comparison-item {
+    background: #ffffff;
+    padding: 22px;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+}
+
+.analytics-card p,
+.growth-item p,
+.trend-item p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.analytics-card h2 {
+    font-size: 23px;
+    color: #2563eb;
+    overflow-wrap: anywhere;
+}
+
+/* Growth */
+
+.growth-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.growth-item h2 {
+    color: #15803d;
+    font-size: 25px;
+}
+
+/* Trends */
+
+.trend-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.trend-item h2 {
+    font-size: 25px;
+}
+
+/* Property Comparison */
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.comparison-item h4 {
+    margin-bottom: 12px;
+}
+
+.comparison-item p {
+    color: #555;
+    margin-bottom: 12px;
+}
+
+.comparison-item h2 {
+    color: #2563eb;
+    font-size: 23px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .analytics-upload,
+    .analytics-section {
+        padding: 18px;
+    }
+
+    .analytics-cards,
+    .growth-grid,
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trend-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-result-heading {
+        font-size: 21px;
+    }
+}

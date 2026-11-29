@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bulk House Prediction</title>
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">HousePrice AI</div>
+
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="prediction.html">Prediction</a></li>
+                <li><a href="bulk-prediction.html" class="active">Bulk Prediction</a></li>
+                <li><a href="analytics.html">Analytics</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="page-heading">
+            <h1>Bulk House Prediction</h1>
+            <p>Upload a CSV file to predict prices for multiple properties.</p>
+        </section>
+
+        <section class="bulk-container">
+
+            <h3>Upload Property Dataset</h3>
+
+            <p class="bulk-description">
+                Upload a CSV file containing property details.
+                The system will predict current and future property prices.
+            </p>
+
+            <form id="bulkPredictionForm">
+
+                <div class="upload-area">
+                    <label for="csvFile" class="upload-label">
+                        <span class="upload-icon">↑</span>
+                        <strong>Choose CSV File</strong>
+                        <span>Click here to browse your files</span>
+                        <small>CSV format only | Maximum size: 10 MB</small>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="csvFile"
+                        accept=".csv,text/csv"
+                        required
+                    >
+                </div>
+
+                <div id="selectedFile" class="selected-file">
+                    No file selected
+                </div>
+
+                <button
+                    type="submit"
+                    id="bulkSubmitButton"
+                    class="btn"
+                >
+                    Upload & Predict
+                </button>
+
+            </form>
+
+            <div id="bulkResult" class="bulk-result"></div>
+
+        </section>
+
+        <section class="csv-info">
+
+            <h3>Required CSV Columns</h3>
+
+            <p>
+                Your CSV file must contain all 17 columns listed below.
+            </p>
+
+            <div class="column-list">
+                city, locality, property_type, bhk, area_sqft,
+                bathrooms, floor, total_floors, property_age_years,
+                furnishing, parking_spaces, has_lift, gated_community,
+                metro_distance_km, hospital_distance_km,
+                school_distance_km, amenity_score
+            </div>
+
+            <p class="csv-note">
+                Note: Column names must match exactly.
+                Lift and gated community values should be 0 or 1.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>House Price Prediction System | Machine Learning Project</p>
+    </footer>
+
+    <script src="../script.js"></script>
+
+</body>
+</html>
