@@ -2,9 +2,7 @@
 const API_URL = "http://127.0.0.1:8000";
 
 
-// ========================================
-// COMMON FUNCTIONS
-// ========================================
+
 
 function formatPrice(price) {
     return new Intl.NumberFormat("en-IN", {
@@ -15,9 +13,7 @@ function formatPrice(price) {
 }
 
 
-// ========================================
-// SINGLE HOUSE PREDICTION
-// ========================================
+
 
 const predictionForm = document.getElementById("predictionForm");
 const predictionResult = document.getElementById("predictionResult");
@@ -197,9 +193,6 @@ if (predictionForm) {
 }
 
 
-// ========================================
-// BULK CSV PREDICTION
-// ========================================
 
 const bulkForm = document.getElementById("bulkPredictionForm");
 const csvFileInput = document.getElementById("csvFile");
@@ -261,7 +254,7 @@ if (csvFileInput) {
 }
 
 
-// Handle CSV submission
+
 
 if (bulkForm) {
 
@@ -304,12 +297,11 @@ if (bulkForm) {
             return;
         }
 
-        // Prepare FormData
+  
 
         const formData = new FormData();
         formData.append("file", file);
 
-        // Loading state
 
         bulkSubmitButton.disabled = true;
         bulkSubmitButton.textContent = "Processing...";
@@ -348,7 +340,6 @@ if (bulkForm) {
                             : JSON.stringify(errorData.detail || errorData);
 
                 } catch {
-                    // Keep original error text
                 }
 
                 throw new Error(
@@ -356,7 +347,6 @@ if (bulkForm) {
                 );
             }
 
-            // Get prediction CSV as Blob
 
             const resultBlob = await response.blob();
 
@@ -364,7 +354,6 @@ if (bulkForm) {
                 throw new Error("The server returned an empty CSV file.");
             }
 
-            // Create downloadable file
 
             const downloadURL = URL.createObjectURL(resultBlob);
 
