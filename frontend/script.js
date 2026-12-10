@@ -2,8 +2,6 @@
 const API_URL = "http://127.0.0.1:8000";
 
 
-
-
 function formatPrice(price) {
     return new Intl.NumberFormat("en-IN", {
         style: "currency",
